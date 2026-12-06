@@ -15,6 +15,6 @@ public abstract class Item {
     return description;
 }
 
-/* Java's overriding rules require the superclass contract to permit any checked exception a subclass might throw.
-public abstract void use(Player player) throws NotEnoughStaminaException; */
+/* Java's overriding rules require the superclass contract to permit any checked exception a subclass might throw. */
+public abstract void use(Player player) throws NotEnoughStaminaException;
 }
