@@ -59,6 +59,6 @@ public class Dumbbell extends PortableItem implements WeightEquipment {
         player.decreaseStamina(requiredStamina);
         System.out.println("Clean set with the " + weightLevel + "kg dumbbell! "
                 + "Stamina -" + requiredStamina + " (Remaining: " + player.getStamina() + ")");
-        //Implemented Encapsulation here as calling the player class method to update a private variable
+        // Implemented Encapsulation here as calling the player class method to update a private variable
     }
 }
