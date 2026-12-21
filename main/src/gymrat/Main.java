@@ -11,6 +11,12 @@ public class Main {
         testDirection();
         testCommandWord();
         testException();
+        testPlayerAndConsumable();
+    }
+
+    /** Creates a water bottle as a configured Consumable instance. */
+    private static Consumable createWaterBottle() {
+        return new Consumable("water", "A cold VUB Basic-Fit water bottle (+30 stamina).", 30);
     }
 
     /** Tests Direction.fromString with valid and invalid input. */
@@ -43,5 +49,23 @@ public class Main {
         } catch (NotEnoughStaminaException e) {
             System.out.println("Caught: " + e.getMessage());   // Caught: Not enough stamina!
         }
+    }
+
+    /** Tests Player stamina adjustments and Consumable usage. */
+    private static void testPlayerAndConsumable() {
+        System.out.println("=== Player & Consumable ===");
+        Player player = new Player();
+        System.out.println("Start: " + player.getStamina());       // 70
+
+        player.decreaseStamina(25);
+        System.out.println("After -25: " + player.getStamina());   // 45
+
+        Consumable water = createWaterBottle();
+        player.addItemToInventory(water);
+        water.use(player);                                         // recovers +30 -> 75
+        System.out.println("After water: " + player.getStamina()); // 75
+
+        player.increaseStamina(50);
+        System.out.println("Capped max: " + player.getStamina());  // 100
     }
 }
