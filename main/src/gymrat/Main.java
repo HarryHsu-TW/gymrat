@@ -16,7 +16,7 @@ public class Main {
 
     /** Creates a water bottle as a configured Consumable instance. */
     private static Consumable createWaterBottle() {
-        return new Consumable("water", "A cold VUB Basic-Fit water bottle (+30 stamina).", 30);
+        return new Consumable("water", "A Basic-Fit water bottle (+33 stamina).", 33);
     }
 
     /** Tests Direction.fromString with valid and invalid input. */
